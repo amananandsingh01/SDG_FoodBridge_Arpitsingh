@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodBridge: surplus food, shared</title>
+  <meta name="description" content="Donors list surplus food. NGOs and volunteers claim it before the pickup time.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="/">FoodBridge</a>
+      <div id="session" class="session" hidden>
+        <span id="whoami"></span>
+        <button id="logout" class="btn btn-small" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Good food should reach a plate, not a bin.</h1>
+      <p>Donors list surplus food. NGOs and volunteers claim it before the pickup time.</p>
+      <dl class="stats" aria-label="Impact so far">
+        <div><dt>listings</dt><dd id="stat-listings">0</dd></div>
+        <div><dt>servings claimed</dt><dd id="stat-servings">0</dd></div>
+        <div><dt>members</dt><dd id="stat-members">0</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main class="wrap layout" id="layout">
+    <!-- Logged out: register / log in -->
+    <section id="auth-panel" class="panel side" hidden>
+      <h2>Join or log in</h2>
+      <form id="auth-form" novalidate>
+        <label class="sr-only" for="a-name">Name or organisation</label>
+        <input id="a-name" name="name" type="text" placeholder="Name or organisation" autocomplete="name" maxlength="80">
+        <label class="sr-only" for="a-email">Email</label>
+        <input id="a-email" name="email" type="email" placeholder="Email" autocomplete="email" maxlength="120">
+        <label class="sr-only" for="a-password">Password</label>
+        <input id="a-password" name="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" maxlength="128">
+        <label class="sr-only" for="a-role">I want to</label>
+        <select id="a-role" name="role">
+          <option value="donor">I donate food</option>
+          <option value="receiver">I collect food (NGO or volunteer)</option>
+        </select>
+        <p class="hint">Name and role are needed only when you register.</p>
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+        <div class="row">
+          <button id="btn-register" class="btn" type="button">Register</button>
+          <button id="btn-login" class="btn" type="submit">Log in</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Donor: post food -->
+    <section id="share-panel" class="panel side" hidden>
+      <h2>Share surplus food</h2>
+      <form id="share-form" novalidate>
+        <label class="sr-only" for="f-name">Food</label>
+        <input id="f-name" name="name" type="text" placeholder="Food (e.g. veg pulao)" maxlength="80">
+        <label class="sr-only" for="f-servings">Servings</label>
+        <input id="f-servings" name="servings" type="number" placeholder="Servings" min="1" max="10000" step="1" inputmode="numeric">
+        <label class="sr-only" for="f-location">Pickup location</label>
+        <input id="f-location" name="location" type="text" placeholder="Pickup location" maxlength="120">
+        <label class="field-label" for="f-pickup">Pickup by</label>
+        <input id="f-pickup" name="pickup" type="datetime-local">
+        <p id="share-error" class="form-error" role="alert" hidden></p>
+        <button class="btn" type="submit">Post food</button>
+      </form>
+    </section>
+
+    <div class="main-col">
+      <section class="panel">
+        <h2>Available now</h2>
+        <label class="sr-only" for="search">Search by food or area</label>
+        <input id="search" type="search" placeholder="Search by food or area" maxlength="80" autocomplete="off">
+        <ul id="food-list" class="cards" aria-live="polite"></ul>
+        <p id="food-empty" class="empty" hidden></p>
+      </section>
+
+      <section id="donations-panel" class="panel" hidden>
+        <h2>My donations</h2>
+        <ul id="donations-list" class="cards"></ul>
+        <p id="donations-empty" class="empty" hidden>Nothing here yet. Post your first surplus food on the left.</p>
+      </section>
+
+      <section id="claims-panel" class="panel" hidden>
+        <h2>My claims</h2>
+        <ul id="claims-list" class="cards"></ul>
+        <p id="claims-empty" class="empty" hidden>Nothing here yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
